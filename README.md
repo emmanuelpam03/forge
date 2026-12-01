@@ -1,61 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Forge — AI Agent Workspace
 
-## AI Architecture
+Forge is an AI application I built to explore conversational interfaces, tool-assisted agents, memory, and how to manage context across interactions.
 
-Forge uses **DeepSeek v4 Flash** exclusively via **OpenRouter** for all AI inference. There is no model selection, no provider switching, and no alternate LLMs.
+## Features and architecture
+- Chat interface and stored conversations
+- Agent workflows using LangChain and LangGraph
+- Context and memory-related services
+- Tool integrations, including optional web search
+- Authentication, database persistence, and Redis-related infrastructure
+- Background-worker entry point
 
-- **Model**: `deepseek/deepseek-v4-flash` (only model)
-- **Provider**: OpenRouter only
-- **Coding Mode**: Prompt-based behavioral orchestration (not model swapping)
+## Current model setup
+The repository currently documents **DeepSeek v4 Flash through OpenRouter** as its inference setup. The architecture includes tools and graph orchestration, but this does not mean it automatically switches models.
 
-## Environment
+## Tech stack
+Next.js, React, TypeScript, LangChain, LangGraph, OpenRouter, Better Auth, Prisma, PostgreSQL, Redis, and Tailwind CSS.
 
-Set environment values in `.env` before running in production.
-
-Required:
-
-- `OPENROUTER_API_KEY` - DeepSeek v4 Flash inference
-- `DATABASE_URL` - Prisma database URL for Accelerate (required for production builds)
-
-Optional:
-
-- `OPENROUTER_BASE_URL` - Defaults to `https://openrouter.ai/api/v1`
-- `OPENROUTER_HTTP_REFERER` - For OpenRouter tracking
-- `OPENROUTER_APP_TITLE` - For OpenRouter tracking
-- `TAVILY_API_KEY` - Web search tool
-- Other tool APIs (weather, images, etc.)
-
-## Getting Started
-
-First, run the development server:
-
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/emmanuelpam03/forge.git
+cd forge
+pnpm install
+```
+Create a local `.env` with your own credentials. The documented essentials are:
+```env
+OPENROUTER_API_KEY="your-openrouter-key"
+DATABASE_URL="your-database-connection"
+```
+Additional authentication, Redis, and tool settings may be required depending on enabled features. Optional search uses `TAVILY_API_KEY`.
+
+Prepare your database, then run:
+```bash
 pnpm dev
-# or
-bun dev
+```
+Open **http://localhost:3000**. When configured, the background worker can run separately with `pnpm start-worker`.
+
+## Checks
+```bash
+pnpm lint
+pnpm test
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What I'm exploring
+I'm interested in retrieval-augmented generation (RAG), selecting useful context, and building agent tools that do more than generate a single response. These are ongoing exploration areas rather than a claim that every feature is deployed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Source code](https://github.com/emmanuelpam03/forge) · [Portfolio](https://emmanuelpam.work)
